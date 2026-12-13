@@ -89,6 +89,7 @@ main{padding:25px 22px}section{padding:24px 0}.resource-list li{grid-template-co
 }
 @media print{aside,.actions,.skip{display:none}.shell{display:block}main{padding:0;max-width:none}body{background:#fff}section{break-inside:avoid}a{color:#000}}
 .featured{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(200px,1fr);gap:26px;padding:25px;margin-top:24px;background:#eef1f2;border:1px solid #c9cbd0;border-left:4px solid #a34c26}.featured h2{font-family:var(--body);font-weight:700;font-size:1.65rem}.featured .section-label{color:#8c4021}.feature-link{display:inline-block;background:#234b70;color:white;padding:10px 15px;text-decoration:none;font-weight:700}.feature-link:hover{text-decoration:underline}.feature-visual{background:#233b4e;color:white;padding:17px;align-self:center}.feature-visual p{font-size:.76rem;letter-spacing:.06em;color:#e3cbb7;font-weight:bold;margin:0 0 10px}.feature-visual ol{margin:0;padding-left:23px;font-size:.86rem}.feature-visual li{padding:6px 0;border-bottom:1px solid #567081}.feature-visual li:last-child{border:0}@media(max-width:740px){.featured{grid-template-columns:1fr;padding:18px;gap:15px}}@media print{.feature-visual{background:white;color:black}.feature-visual p{color:black}.feature-link{background:white;color:black;padding:0}}
+.byline{font-size:1rem;font-weight:700;color:var(--blue);margin:0 0 18px}.byline span{padding:0 5px;color:var(--muted)}.intro-heading{font-size:1.25rem;margin:22px 0 8px}.entry-list{list-style:none;margin:0;padding:0;max-width:78ch}.entry-list li{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,1.75fr);gap:16px;align-items:baseline;padding:10px 0;border-top:1px solid var(--rule)}.entry-list a{font-weight:700}.entry-list span{color:var(--muted);font-size:.89rem}.entry-list li:last-child{border-bottom:1px solid var(--rule)}@media(max-width:740px){.entry-list li{grid-template-columns:1fr;gap:3px}}
 </style>
 </head>
 <body>
@@ -115,10 +116,19 @@ main{padding:25px 22px}section{padding:24px 0}.resource-list li{grid-template-co
 </aside>
 <main id="content">
 <header class="masthead" id="overview">
-<p class="context">Professional portfolio / Clinical education</p>
+<p class="context">Professional portfolio / Clinical informatics &amp; education</p>
 <h1>Clinical EHR Training</h1>
-<p class="lede">Instructional materials for acute-care nurses learning a hospital information system. The portfolio covers instructor-led teaching, practical workflow exercises, competency assessment and training evaluation.</p>
-<p class="scope">Based on public Oracle Health Millennium learning resources and fictional scenarios. These are independent educational work samples; local system configuration and clinical workflows require validation.</p>
+<p class="byline">Leo Chow Bello, BScN, RN <span>·</span> Health Informatics</p>
+<p class="lede">I am an Ontario Registered Nurse with a background in clinical teaching, nursing leadership and health informatics. I hold a Bachelor of Science in Nursing and a postgraduate certificate in Health Informatics. My recent work included supporting Epic classroom training, coaching nurses and physicians through perioperative workflows, and leading at-the-elbow support during go-live and stabilization.</p>
+<h2 class="intro-heading">Why this portfolio exists</h2>
+<p class="lede">During system implementation, I observed how a change in screen layout, terminology or documentation sequence could interrupt a clinician’s familiar working routine. Experienced clinicians often needed time to rebuild those habits while continuing to apply their clinical knowledge. This experience informs my approach to HIS education: practical demonstrations, guided practice, progressively reduced assistance and independent performance assessment.</p>
+<p class="lede">This portfolio brings that approach to clinical workflow training. The work samples draw on public Oracle Health Millennium resources and use fictional practice scenarios. They are independent educational prototypes that require local system and workflow validation.</p>
+<h2 class="intro-heading">Explore the portfolio</h2>
+<ul class="entry-list">
+<li><a href="#featured">Clinical workflow training</a><span>Explore lesson plans, demonstrations, practice scenarios and competency assessments.</span></li>
+<li><a href="modules/00-digital-skills/">Digital skills practice lab</a><span>Try optional mouse and keyboard exercises for learners who benefit from additional support.</span></li>
+<li><a href="#design">Instructional design and evaluation</a><span>Review the teaching approach, curriculum, assessment and resource maintenance.</span></li>
+</ul>
 </header>
 <section id="featured" class="featured"><div class="feature-copy"><p class="section-label">FEATURED WORK SAMPLE / MODULE 02</p><h2>Beginning a nursing shift</h2><p>Scenario-based instruction on patient worklists, new information, order review, activities and handoff. Includes a five-checkpoint interactive practice scenario, a printable 30-minute lesson plan, a learner job aid and independent competency assessment.</p><a class="feature-link" href="modules/02-shift-start/">Open the instructional module <span aria-hidden="true">→</span></a><p class="small">Draft prototype · Fictional training records · Oracle Health Millennium concepts</p></div><div class="feature-visual" aria-label="Five clinical workflow checkpoints"><p>SHIFT START / 07:00</p><ol><li>Confirm assignment</li><li>Review new information</li><li>Route order review</li><li>Inspect activities</li><li>Prepare handoff</li></ol></div></section><section id="foundations"><p class="section-label">MODULE 00 / OPTIONAL PREPARATION</p><h2>Digital skills practice lab</h2><p class="lede">Nine hands-on exercises for mouse, selection and keyboard interactions. Refresh foundational skills as needed before clinical workflow training. Includes immediate feedback, typing accuracy and an informal practice summary.</p><a class="feature-link" href="modules/00-digital-skills/">Open the practice lab <span aria-hidden="true">→</span></a></section><section id="module">
 <p class="section-label">Module 01</p>
@@ -138,7 +148,7 @@ main{padding:25px 22px}section{padding:24px 0}.resource-list li{grid-template-co
 <section id="curriculum">
 <h2>Curriculum index</h2>
 <table class="curriculum"><thead><tr><th scope="col">No.</th><th scope="col">Clinical workflow</th><th scope="col">Status</th></tr></thead><tbody><tr><td>00</td><td><a href="modules/00-digital-skills/">Digital skills practice (optional)</a></td><td>Prototype</td></tr><tr><td>01</td><td><a href="#module">Safe chart access and care relationships</a></td><td>Draft available</td></tr><tr><td>02</td><td><a href="modules/02-shift-start/">Patient lists, CareCompass and handoff</a></td><td>Draft available</td></tr><tr><td>03</td><td>Nursing documentation</td><td>Planned</td></tr><tr><td>04</td><td>Orders and results review</td><td>Planned</td></tr><tr><td>05</td><td>Medication workflows</td><td>Planned</td></tr><tr><td>06</td><td>Admission, transfer and discharge</td><td>Planned</td></tr><tr><td>07</td><td>Integrated nursing shift simulation</td><td>Planned</td></tr><tr><td>08</td><td>Perioperative and PACU workflows</td><td>Planned</td></tr></tbody></table>
-<p class="small">The curriculum is a proposed development plan. Materials have not been piloted with learners or validated against Sunnybrook's future HIS configuration. No institutional affiliation or endorsement is implied.</p>
+<p class="small">The curriculum is a proposed development plan. Materials have not been piloted with learners or validated against a target hospital's HIS configuration. No institutional affiliation or endorsement is implied.</p>
 </section>
 <footer>Leo Chow Bello, BScN, RN &nbsp;|&nbsp; Independent portfolio &nbsp;|&nbsp; December 2026</footer>
 </main>
