@@ -7,7 +7,7 @@ Independent instructional design portfolio for acute-care clinical system adopti
 - [Beginning a nursing shift: interactive module, instructor guide, quick reference and assessment](https://leochowbello.github.io/clinical-ehr-training-portfolio/modules/02-shift-start/)
 
 ## Optional foundational practice
-- [Digital skills practice lab: mouse, selection, keyboard and typing exercises](https://leochowbello.github.io/clinical-ehr-training-portfolio/modules/00-digital-skills/)
+- [Digital Readiness Lab: 12 interactive stations for workstation, clinical application and AI interaction practice](https://leochowbello.github.io/clinical-ehr-training-portfolio/modules/00-digital-skills/)
 
 ## Start here
 - [Training design and roadmap](program/training-design.md)

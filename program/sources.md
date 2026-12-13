@@ -30,9 +30,11 @@ Canadian sources are prioritized for educational design, health-system context a
 | [College of Nurses of Ontario: Practice Standards](https://www.cno.org/what-is-cno/cno-documents) | Ontario documentation, privacy and professional accountability | Public reference identified; application to modules to be reviewed |
 | [Healthcare Excellence Canada: Patient Safety Incident Analysis](https://www.healthcareexcellence.ca/resources/patient-safety-incident-analysis/) | Systems-based incident analysis and learning | Public reference identified; application to modules to be reviewed |
 
-## Module 00: digital skills lab
-- [Oson Studio mouse trainer](https://osonstudio.uz/en/tezyoz-sichqoncha) and [typing trainer](https://osonstudio.uz/en/tezyoz), reviewed December 13, 2026, provided general design inspiration for optional practice activities. All exercises and implementation are original; no third-party code or images reproduced. Generic interaction practice only; no software-specific functionality claims.
-- Validation status: JavaScript syntax and 12 logic checks passed. Full browser interaction, keyboard and assistive-technology review, and learner pilot are pending.
+## Module 00: Digital Readiness Lab
+
+- Twelve original, interactive practice stations covering digital, clinical application and AI interaction readiness. The clinical exercises use simplified reconstructions; AI stations use scripted offline responses and fictional records. No live EHR or AI connection is made.
+- [BC CST Cerner Help: Documentation Shortcuts](https://cstcernerhelp.healthcarebc.ca/Patient_Chart/Documentation/Documentation_Shortcuts.htm), [Oracle Health EHR](https://www.oracle.com/health/clinical-suite/electronic-health-record/) and [Oracle Health Clinical AI Agent for nurses](https://www.oracle.com/news/announcement/oracle-health-clinical-ai-agent-helps-nurses-alleviate-documentation-burden-and-streamline-care-2026-09-14/) are listed as concept references in the lab. Verify source availability, exact application behavior and local configuration before using for clinical instruction.
+- Release checks, December 13, 2026: JavaScript syntax check and local Chromium navigation through all 12 stations passed without page errors. Full interaction regression, accessibility review, clinical SME review and learner pilot remain outstanding. Formative practice only; no validated competency threshold.
 
 ## Target-build validation checklist
 Confirm navigation labels, roles and security, default selection behavior, patient identification workflow, escalation procedure, training environment, local policy and workflow owner approval before release for clinical use. This portfolio is an independent work sample. Local implementation documentation and workflow approval are required before clinical use.
