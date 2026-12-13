@@ -88,6 +88,7 @@ footer{font-size:.8rem;color:var(--muted);padding:22px 0}
 main{padding:25px 22px}section{padding:24px 0}.resource-list li{grid-template-columns:1fr;gap:4px}.resource-type{text-align:left;padding:0}
 }
 @media print{aside,.actions,.skip{display:none}.shell{display:block}main{padding:0;max-width:none}body{background:#fff}section{break-inside:avoid}a{color:#000}}
+.featured{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(200px,1fr);gap:26px;padding:25px;margin-top:24px;background:#eef1f2;border:1px solid #c9cbd0;border-left:4px solid #a34c26}.featured h2{font-family:var(--body);font-weight:700;font-size:1.65rem}.featured .section-label{color:#8c4021}.feature-link{display:inline-block;background:#234b70;color:white;padding:10px 15px;text-decoration:none;font-weight:700}.feature-link:hover{text-decoration:underline}.feature-visual{background:#233b4e;color:white;padding:17px;align-self:center}.feature-visual p{font-size:.76rem;letter-spacing:.06em;color:#e3cbb7;font-weight:bold;margin:0 0 10px}.feature-visual ol{margin:0;padding-left:23px;font-size:.86rem}.feature-visual li{padding:6px 0;border-bottom:1px solid #567081}.feature-visual li:last-child{border:0}@media(max-width:740px){.featured{grid-template-columns:1fr;padding:18px;gap:15px}}@media print{.feature-visual{background:white;color:black}.feature-visual p{color:black}.feature-link{background:white;color:black;padding:0}}
 </style>
 </head>
 <body>
@@ -101,7 +102,7 @@ main{padding:25px 22px}section{padding:24px 0}.resource-list li{grid-template-co
 <h2>Portfolio</h2>
 <a href="#overview">Overview</a>
 <a href="#module">01 / Safe chart access</a>
-<a href="#practice">Practice exercise</a>
+<a href="modules/02-shift-start/">02 / Beginning a shift</a>
 <h2>Program resources</h2>
 <a href="#design">Instructional design</a>
 <a href="#curriculum">Curriculum index</a>
@@ -118,7 +119,7 @@ main{padding:25px 22px}section{padding:24px 0}.resource-list li{grid-template-co
 <p class="lede">Instructional materials for acute-care nurses learning a hospital information system. The portfolio covers instructor-led teaching, practical workflow exercises, competency assessment and training evaluation.</p>
 <p class="scope">Based on public Oracle Health Millennium learning resources and fictional scenarios. These are independent educational work samples; local system configuration and clinical workflows require validation.</p>
 </header>
-<section id="module">
+<section id="featured" class="featured"><div class="feature-copy"><p class="section-label">FEATURED WORK SAMPLE / MODULE 02</p><h2>Beginning a nursing shift</h2><p>Scenario-based instruction on patient worklists, new information, order review, activities and handoff. Includes a five-checkpoint interactive practice scenario, a printable 30-minute lesson plan, a learner job aid and independent competency assessment.</p><a class="feature-link" href="modules/02-shift-start/">Open the instructional module <span aria-hidden="true">→</span></a><p class="small">Draft prototype · Fictional training records · Oracle Health Millennium concepts</p></div><div class="feature-visual" aria-label="Five clinical workflow checkpoints"><p>SHIFT START / 07:00</p><ol><li>Confirm assignment</li><li>Review new information</li><li>Route order review</li><li>Inspect activities</li><li>Prepare handoff</li></ol></div></section><section id="module">
 <p class="section-label">Module 01</p>
 <h2>Safe chart access and care relationships</h2>
 <p class="lede">A shift-start learning activity on selecting assigned patients, establishing the appropriate care relationship and verifying selections before confirmation.</p>
@@ -127,24 +128,7 @@ main{padding:25px 22px}section{padding:24px 0}.resource-list li{grid-template-co
 <ul class="resource-list"><li><div><a href="https://github.com/LeoChowBello/clinical-ehr-training-portfolio/blob/main/modules/01-safe-chart-access/lesson-plan.md">Instructor lesson plan</a><p>Learning objectives, preparation, facilitation schedule and remediation.</p></div><span class="resource-type">Instructor</span></li><li><div><a href="https://github.com/LeoChowBello/clinical-ehr-training-portfolio/blob/main/modules/01-safe-chart-access/quick-reference.md">Quick reference guide</a><p>Shift-start workflow and privacy checkpoints.</p></div><span class="resource-type">Learner</span></li><li><div><a href="https://github.com/LeoChowBello/clinical-ehr-training-portfolio/blob/main/modules/01-safe-chart-access/practice-and-assessment.md">Practice and assessment</a><p>Guided and independent scenarios, competency checklist and debrief.</p></div><span class="resource-type">Instructor / learner</span></li><li><div><a href="https://github.com/LeoChowBello/clinical-ehr-training-portfolio/blob/main/modules/01-safe-chart-access/demo-script.md">Demonstration script</a><p>90-second narration and visual sequence.</p></div><span class="resource-type">Instructor</span></li></ul>
 <p class="small">Documents open in the GitHub repository. Reference: Health PEI, <em>Establishing a Relationship</em>, May 2024.</p>
 </section>
-<section id="practice">
-<h2>Practice: patient selection</h2>
-<p class="lede">Review the fictional assignment and select the appropriate patients. This exercise demonstrates the selection objective using a generic worklist.</p>
-<div class="workstation">
-<div class="workstation-bar"><span>Training workspace</span><span>Conceptual mockup · Fictional records</span></div>
-<div class="workstation-body">
-<div class="assignment"><strong>Shift assignment:</strong> SIM-001 and SIM-003.<br>All records are selected initially. Review the list before continuing.</div>
-<form id="practice-form">
-<fieldset><legend>Patient worklist</legend>
-<table class="worklist"><thead><tr><th scope="col">Select</th><th scope="col">Training record</th></tr></thead><tbody><tr><td><input id="SIM-001" type="checkbox" name="patient" value="SIM-001" checked aria-label="Select SIM-001"></td><td><label for="SIM-001">SIM-001</label></td></tr><tr><td><input id="SIM-002" type="checkbox" name="patient" value="SIM-002" checked aria-label="Select SIM-002"></td><td><label for="SIM-002">SIM-002</label></td></tr><tr><td><input id="SIM-003" type="checkbox" name="patient" value="SIM-003" checked aria-label="Select SIM-003"></td><td><label for="SIM-003">SIM-003</label></td></tr></tbody></table>
-</fieldset>
-<div class="actions"><button type="submit">Check selection</button><button type="reset" class="secondary">Reset</button></div>
-<p id="feedback" role="status" aria-live="polite"></p>
-</form>
-<noscript><p class="small">JavaScript is required for feedback. The practice and assessment document includes an offline alternative.</p></noscript>
-<p class="small">Formative practice only. This is not a vendor interface or a live-system competency assessment. No learner responses are transmitted or stored.</p>
-</div></div>
-</section>
+
 <section id="design">
 <h2>Instructional design and evaluation</h2>
 <p class="lede">Program-level materials describe the proposed learning objectives, teaching methods, assessment strategy and content maintenance process.</p>
@@ -152,25 +136,12 @@ main{padding:25px 22px}section{padding:24px 0}.resource-list li{grid-template-co
 </section>
 <section id="curriculum">
 <h2>Curriculum index</h2>
-<table class="curriculum"><thead><tr><th scope="col">No.</th><th scope="col">Clinical workflow</th><th scope="col">Status</th></tr></thead><tbody><tr><td>01</td><td><a href="#module">Safe chart access and care relationships</a></td><td>Draft available</td></tr><tr><td>02</td><td>Patient lists, CareCompass and handoff</td><td>Planned</td></tr><tr><td>03</td><td>Nursing documentation</td><td>Planned</td></tr><tr><td>04</td><td>Orders and results review</td><td>Planned</td></tr><tr><td>05</td><td>Medication workflows</td><td>Planned</td></tr><tr><td>06</td><td>Admission, transfer and discharge</td><td>Planned</td></tr><tr><td>07</td><td>Integrated nursing shift simulation</td><td>Planned</td></tr><tr><td>08</td><td>Perioperative and PACU workflows</td><td>Planned</td></tr></tbody></table>
+<table class="curriculum"><thead><tr><th scope="col">No.</th><th scope="col">Clinical workflow</th><th scope="col">Status</th></tr></thead><tbody><tr><td>01</td><td><a href="#module">Safe chart access and care relationships</a></td><td>Draft available</td></tr><tr><td>02</td><td><a href="modules/02-shift-start/">Patient lists, CareCompass and handoff</a></td><td>Draft available</td></tr><tr><td>03</td><td>Nursing documentation</td><td>Planned</td></tr><tr><td>04</td><td>Orders and results review</td><td>Planned</td></tr><tr><td>05</td><td>Medication workflows</td><td>Planned</td></tr><tr><td>06</td><td>Admission, transfer and discharge</td><td>Planned</td></tr><tr><td>07</td><td>Integrated nursing shift simulation</td><td>Planned</td></tr><tr><td>08</td><td>Perioperative and PACU workflows</td><td>Planned</td></tr></tbody></table>
 <p class="small">The curriculum is a proposed development plan. Materials have not been piloted with learners or validated against Sunnybrook's future HIS configuration. No institutional affiliation or endorsement is implied.</p>
 </section>
 <footer>Leo Chow Bello, BScN, RN &nbsp;|&nbsp; Independent portfolio &nbsp;|&nbsp; December 2026</footer>
 </main>
 </div>
-<script>
-"use strict";
-const form=document.getElementById("practice-form"),feedback=document.getElementById("feedback");
-form.addEventListener("submit",event=>{
-  event.preventDefault();
-  const selected=Array.from(form.querySelectorAll("input:checked"),input=>input.value);
-  const extra=selected.includes("SIM-002");
-  const missing=["SIM-001","SIM-003"].some(id=>!selected.includes(id));
-  feedback.textContent=!extra&&!missing
-    ?"Correct. Both assigned records are selected and the unassigned record is excluded. Verify the intended selection before confirming a care relationship."
-    :(extra?"An unassigned record remains selected. ":"")+(missing?"At least one assigned record is missing. ":"")+"Review your shift assignment and try again.";
-});
-form.addEventListener("reset",()=>{feedback.textContent="";});
-</script>
+
 </body>
 </html>
