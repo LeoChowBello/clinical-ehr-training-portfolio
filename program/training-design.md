@@ -16,7 +16,7 @@ Registered nurses learning a new hospital information system. Assume clinical ex
 | Module | Workflow | Primary performance objective | Status |
 |---|---|---|---|
 | 01 | Safe chart access and care relationships | Select only assigned patients in a mock worklist | Draft |
-| 02 | Patient lists, CareCompass and handoff | Locate assigned patients and identify outstanding care tasks | Planned |
+| 02 | Patient lists, CareCompass and handoff | Locate assigned patients and identify outstanding care tasks | Draft: [interactive module](https://leochowbello.github.io/clinical-ehr-training-portfolio/modules/02-shift-start/) |
 | 03 | iView, forms and nursing documentation | Record and verify simulated assessment data | Planned |
 | 04 | Orders and results review | Identify relevant orders, status and results requiring follow-up | Planned |
 | 05 | MAR and medication workflow | Demonstrate approved medication documentation in a simulated environment | Planned |
