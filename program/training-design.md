@@ -3,6 +3,9 @@
 ## Audience and performance needs
 Registered nurses learning a new hospital information system. Assume clinical expertise varies, computer literacy varies, and learners need to practice safe execution of routine nursing tasks. Validate these assumptions with local educators and workflow owners before delivery.
 
+## Foundational readiness and workflow transition
+Offer the optional digital skills lab based on learner preference or observed support needs. Distinguish foundational interaction fluency from prior EHR proficiency, unfamiliar navigation, accessibility requirements and workflow adaptation. Treat activity completion as formative practice, without speed-based competency thresholds. Use actual clinical workflow instruction to assess transfer.
+
 ## Design method
 | Framework | Application |
 |---|---|
@@ -15,6 +18,7 @@ Registered nurses learning a new hospital information system. Assume clinical ex
 ## Curriculum roadmap
 | Module | Workflow | Primary performance objective | Status |
 |---|---|---|---|
+| 00 | Optional digital interaction practice | Execute common pointer, selection and keyboard actions at a comfortable pace | Draft: [practice lab](https://leochowbello.github.io/clinical-ehr-training-portfolio/modules/00-digital-skills/) |
 | 01 | Safe chart access and care relationships | Select only assigned patients in a mock worklist | Draft |
 | 02 | Patient lists, CareCompass and handoff | Locate assigned patients and identify outstanding care tasks | Draft: [interactive module](https://leochowbello.github.io/clinical-ehr-training-portfolio/modules/02-shift-start/) |
 | 03 | iView, forms and nursing documentation | Record and verify simulated assessment data | Planned |
