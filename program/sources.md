@@ -38,3 +38,16 @@ Canadian sources are prioritized for educational design, health-system context a
 
 ## Target-build validation checklist
 Confirm navigation labels, roles and security, default selection behavior, patient identification workflow, escalation procedure, training environment, local policy and workflow owner approval before release for clinical use. This portfolio is an independent work sample. Local implementation documentation and workflow approval are required before clinical use.
+
+
+## Module-specific application references
+
+| Reference | Use | Validation status |
+|---|---|---|
+| [Health PEI CareCompass Quick Reference Guide (May 2021), p. 4](https://src.healthpei.ca/sites/src.healthpei.ca/files/CIS/CareCompass_Quick_Reference_Guide.pdf) | Module 00: patient Quick Links interaction | Previously cited concept reference; exact local behavior requires verification |
+| [Health PEI Care Compass Quick Reference Guide (October 2023), pp. 2–8](https://src.healthpei.ca/sites/src.healthpei.ca/files/CIS/CIS%20-%20Nurse%20Training%20Materials/Care_Compass_Quick_Reference_Guide.pdf) | Module 02: worklist, order review and activities | Text reviewed; source screenshots unavailable during original review |
+| [Health PEI Patient Lists (May 2024)](https://src.healthpei.ca/sites/src.healthpei.ca/files/CIS/CIS%20-%20Nurse%20Training%20Materials/Patient%20Lists%20-%20May%202024.pdf) | Module 02: patient list concepts | Text reviewed; source screenshots unavailable during original review |
+| [Health PEI Hand Off (March 2024)](https://src.healthpei.ca/sites/src.healthpei.ca/files/CIS/CIS%20-%20Nurse%20Training%20Materials/Hand_Off_-_March_2024.pdf) | Module 02: handoff concepts | Source screenshot reviewed during original review |
+| [Health PEI Order Status (May 2023), p. 1](https://src.healthpei.ca/sites/src.healthpei.ca/files/CIS/CIS%20-%20Nurse%20Training%20Materials/Order_Status_-_May_2023.pdf) | CS-001: example order lifecycle terminology | Reference configuration; actual target-system configuration requires verification |
+
+Instructional materials use fictional practice scenarios and refer to this register for provenance. Source institution names are reserved for references and do not identify the fictional clinical environment. All application-specific controls, defaults, terminology and local workflow rules require target-build verification.
