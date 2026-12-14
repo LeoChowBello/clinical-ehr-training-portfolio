@@ -6,6 +6,9 @@ Independent instructional design portfolio for acute-care clinical system adopti
 ## Featured work sample
 - [Beginning a nursing shift: interactive module, instructor guide, quick reference and assessment](https://leochowbello.github.io/clinical-ehr-training-portfolio/modules/02-shift-start/)
 
+## Integrated case study
+- [Laparoscopic appendectomy: ED to discharge](https://leochowbello.github.io/clinical-ehr-training-portfolio/work-samples/appendectomy-case-study/): fictional patient journey, workflow gap analysis, candidate requirements and UAT, instructor lesson and guided clinical reasoning practice. Public review release; draft BPMN diagrams withheld pending conformance review.
+
 ## Clinical workflow analysis
 - [PACU discharge and medication history verification: BPMN 2.0.2 model, validation evidence and proposed acceptance criteria](https://leochowbello.github.io/clinical-ehr-training-portfolio/work-samples/pacu-bpmn/)
 
