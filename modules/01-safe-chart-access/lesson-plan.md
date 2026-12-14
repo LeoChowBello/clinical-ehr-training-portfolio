@@ -1,6 +1,6 @@
 # Module 01 | Safe chart access and establishing a care relationship
 
-**Audience:** Acute-care RNs with varied EHR familiarity. **Duration:** 15 minutes. **Delivery:** Instructor-led demonstration, guided practice, independent performance check. **Status:** Draft; local validation required. **Reference:** Health PEI, *Establishing a Relationship*, May 2024 (see [sources](../../program/sources.md)).
+**Audience:** Acute-care RNs with varied EHR familiarity. **Duration:** 15 minutes. **Delivery:** Instructor-led demonstration, guided practice, independent performance check. **Status:** Draft; local validation required. **References:** [Materials source register](../../program/sources.md).
 
 ## Learning objectives
 Given a fictional assignment and mock worklist, the learner will:
