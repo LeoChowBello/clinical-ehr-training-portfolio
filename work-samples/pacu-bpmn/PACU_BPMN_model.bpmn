@@ -1,0 +1,351 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Defs" targetNamespace="urn:example:pacu-discharge">
+  <bpmn:message id="MsgRequest" name="Medication history request"/>
+  <bpmn:message id="MsgReply" name="Medication history response"/>
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="Hospital" name="Hospital – PACU discharge" processRef="Process"/>
+    <bpmn:participant id="Pharmacy" name="Community pharmacy (external participant)"/>
+    <bpmn:messageFlow id="M1" name="History request" sourceRef="Request" targetRef="Pharmacy" messageRef="MsgRequest"/>
+    <bpmn:messageFlow id="M2" name="History response" sourceRef="Pharmacy" targetRef="Wait" messageRef="MsgReply"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process" name="Illustrative PACU discharge" isExecutable="false">
+    <bpmn:laneSet id="LaneSet">
+      <bpmn:lane id="Nurse" name="PACU nurse">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fork</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Assess</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Discharge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Home</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Provider" name="Responsible provider">
+        <bpmn:flowNodeRef>History</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Complete</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Request</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Wait</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Timeout</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Alternate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ReplyMerge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>HistoryMerge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Reconcile</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Join</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Ready</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Authorize</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Admit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Transfer</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Recovery begins">
+      <bpmn:outgoing>F01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:parallelGateway id="Fork" gatewayDirection="Diverging">
+      <bpmn:incoming>F01</bpmn:incoming>
+      <bpmn:outgoing>F02</bpmn:outgoing>
+      <bpmn:outgoing>F03</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:task id="Assess" name="Assess recovery and document findings">
+      <bpmn:incoming>F02</bpmn:incoming>
+      <bpmn:outgoing>F04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="History" name="Review medication history">
+      <bpmn:incoming>F03</bpmn:incoming>
+      <bpmn:outgoing>F05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Complete" name="History sufficient?" gatewayDirection="Diverging">
+      <bpmn:incoming>F05</bpmn:incoming>
+      <bpmn:outgoing>F06</bpmn:outgoing>
+      <bpmn:outgoing>F07</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="Request" name="Request medication history" messageRef="MsgRequest">
+      <bpmn:incoming>F07</bpmn:incoming>
+      <bpmn:outgoing>F08</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:receiveTask id="Wait" name="Receive medication history" messageRef="MsgReply">
+      <bpmn:incoming>F08</bpmn:incoming>
+      <bpmn:outgoing>F09</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:boundaryEvent id="Timeout" name="15 min elapsed" attachedToRef="Wait" cancelActivity="true">
+      <bpmn:outgoing>F10</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerDef">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT15M</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:task id="Alternate" name="Verify history via alternate sources">
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="ReplyMerge" gatewayDirection="Converging">
+      <bpmn:incoming>F09</bpmn:incoming>
+      <bpmn:incoming>F11</bpmn:incoming>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="HistoryMerge" gatewayDirection="Converging">
+      <bpmn:incoming>F06</bpmn:incoming>
+      <bpmn:incoming>F12</bpmn:incoming>
+      <bpmn:outgoing>F13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Reconcile" name="Complete medication reconciliation">
+      <bpmn:incoming>F13</bpmn:incoming>
+      <bpmn:outgoing>F14</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="Join" gatewayDirection="Converging">
+      <bpmn:incoming>F04</bpmn:incoming>
+      <bpmn:incoming>F14</bpmn:incoming>
+      <bpmn:outgoing>F15</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:exclusiveGateway id="Ready" name="Home discharge appropriate?" gatewayDirection="Diverging">
+      <bpmn:incoming>F15</bpmn:incoming>
+      <bpmn:outgoing>F16</bpmn:outgoing>
+      <bpmn:outgoing>F17</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Authorize" name="Authorize home discharge">
+      <bpmn:incoming>F16</bpmn:incoming>
+      <bpmn:outgoing>F18</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Discharge" name="Review instructions; complete discharge">
+      <bpmn:incoming>F18</bpmn:incoming>
+      <bpmn:outgoing>F19</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Home" name="Discharged home">
+      <bpmn:incoming>F19</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Admit" name="Arrange inpatient admission and handoff">
+      <bpmn:incoming>F17</bpmn:incoming>
+      <bpmn:outgoing>F20</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Transfer" name="Inpatient handoff complete">
+      <bpmn:incoming>F20</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F01" sourceRef="Start" targetRef="Fork"/>
+    <bpmn:sequenceFlow id="F02" sourceRef="Fork" targetRef="Assess"/>
+    <bpmn:sequenceFlow id="F03" sourceRef="Fork" targetRef="History"/>
+    <bpmn:sequenceFlow id="F04" sourceRef="Assess" targetRef="Join"/>
+    <bpmn:sequenceFlow id="F05" sourceRef="History" targetRef="Complete"/>
+    <bpmn:sequenceFlow id="F06" sourceRef="Complete" targetRef="HistoryMerge" name="Yes">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">historySufficient = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F07" sourceRef="Complete" targetRef="Request" name="No">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">historySufficient = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F08" sourceRef="Request" targetRef="Wait"/>
+    <bpmn:sequenceFlow id="F09" sourceRef="Wait" targetRef="ReplyMerge"/>
+    <bpmn:sequenceFlow id="F10" sourceRef="Timeout" targetRef="Alternate"/>
+    <bpmn:sequenceFlow id="F11" sourceRef="Alternate" targetRef="ReplyMerge"/>
+    <bpmn:sequenceFlow id="F12" sourceRef="ReplyMerge" targetRef="HistoryMerge"/>
+    <bpmn:sequenceFlow id="F13" sourceRef="HistoryMerge" targetRef="Reconcile"/>
+    <bpmn:sequenceFlow id="F14" sourceRef="Reconcile" targetRef="Join"/>
+    <bpmn:sequenceFlow id="F15" sourceRef="Join" targetRef="Ready"/>
+    <bpmn:sequenceFlow id="F16" sourceRef="Ready" targetRef="Authorize" name="Yes">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">homeDischargeAppropriate = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F17" sourceRef="Ready" targetRef="Admit" name="No">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">homeDischargeAppropriate = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F18" sourceRef="Authorize" targetRef="Discharge"/>
+    <bpmn:sequenceFlow id="F19" sourceRef="Discharge" targetRef="Home"/>
+    <bpmn:sequenceFlow id="F20" sourceRef="Admit" targetRef="Transfer"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="DI_Hospital" bpmnElement="Hospital" isHorizontal="true">
+        <dc:Bounds x="40" y="85" width="2020" height="550"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Pharmacy" bpmnElement="Pharmacy" isHorizontal="true">
+        <dc:Bounds x="40" y="660" width="2020" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Nurse" bpmnElement="Nurse" isHorizontal="true">
+        <dc:Bounds x="70" y="85" width="1990" height="150"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Provider" bpmnElement="Provider" isHorizontal="true">
+        <dc:Bounds x="70" y="235" width="1990" height="400"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Start" bpmnElement="Start">
+        <dc:Bounds x="127.0" y="137.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="105" y="181" width="80" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Fork" bpmnElement="Fork">
+        <dc:Bounds x="198.0" y="133.0" width="44" height="44"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Assess" bpmnElement="Assess">
+        <dc:Bounds x="290.0" y="120.0" width="170" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_History" bpmnElement="History">
+        <dc:Bounds x="290.0" y="280.0" width="170" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Complete" bpmnElement="Complete" isMarkerVisible="true">
+        <dc:Bounds x="498.0" y="293.0" width="44" height="44"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="465" y="262" width="110" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Request" bpmnElement="Request">
+        <dc:Bounds x="580.0" y="400.0" width="150" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Wait" bpmnElement="Wait">
+        <dc:Bounds x="760.0" y="400.0" width="150" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Timeout" bpmnElement="Timeout">
+        <dc:Bounds x="847.0" y="452.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="875" y="480" width="100" height="23"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Alternate" bpmnElement="Alternate">
+        <dc:Bounds x="910.0" y="515.0" width="170" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_ReplyMerge" bpmnElement="ReplyMerge" isMarkerVisible="true">
+        <dc:Bounds x="1098.0" y="413.0" width="44" height="44"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_HistoryMerge" bpmnElement="HistoryMerge" isMarkerVisible="true">
+        <dc:Bounds x="1098.0" y="293.0" width="44" height="44"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Reconcile" bpmnElement="Reconcile">
+        <dc:Bounds x="1165.0" y="280.0" width="170" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Join" bpmnElement="Join">
+        <dc:Bounds x="1363.0" y="293.0" width="44" height="44"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Ready" bpmnElement="Ready" isMarkerVisible="true">
+        <dc:Bounds x="1468.0" y="293.0" width="44" height="44"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1430" y="256" width="120" height="42"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Authorize" bpmnElement="Authorize">
+        <dc:Bounds x="1555.0" y="280.0" width="160" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Discharge" bpmnElement="Discharge">
+        <dc:Bounds x="1728.0" y="120.0" width="174" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Home" bpmnElement="Home">
+        <dc:Bounds x="1962.0" y="137.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1935" y="181" width="90" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Admit" bpmnElement="Admit">
+        <dc:Bounds x="1545.0" y="515.0" width="180" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Transfer" bpmnElement="Transfer">
+        <dc:Bounds x="1797.0" y="532.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1755" y="578" width="120" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_F01" bpmnElement="F01">
+        <di:waypoint x="163" y="155"/>
+        <di:waypoint x="198" y="155"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F02" bpmnElement="F02">
+        <di:waypoint x="242" y="155"/>
+        <di:waypoint x="290" y="155"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F03" bpmnElement="F03">
+        <di:waypoint x="220" y="177"/>
+        <di:waypoint x="220" y="315"/>
+        <di:waypoint x="290" y="315"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F04" bpmnElement="F04">
+        <di:waypoint x="460" y="155"/>
+        <di:waypoint x="1385" y="155"/>
+        <di:waypoint x="1385" y="293"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F05" bpmnElement="F05">
+        <di:waypoint x="460" y="315"/>
+        <di:waypoint x="498" y="315"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F06" bpmnElement="F06">
+        <di:waypoint x="542" y="315"/>
+        <di:waypoint x="1098" y="315"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="730" y="291" width="45" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F07" bpmnElement="F07">
+        <di:waypoint x="520" y="337"/>
+        <di:waypoint x="520" y="435"/>
+        <di:waypoint x="580" y="435"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="529" y="371" width="35" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F08" bpmnElement="F08">
+        <di:waypoint x="730" y="435"/>
+        <di:waypoint x="760" y="435"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F09" bpmnElement="F09">
+        <di:waypoint x="910" y="435"/>
+        <di:waypoint x="1098" y="435"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F10" bpmnElement="F10">
+        <di:waypoint x="865" y="488"/>
+        <di:waypoint x="865" y="550"/>
+        <di:waypoint x="910" y="550"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F11" bpmnElement="F11">
+        <di:waypoint x="1080" y="550"/>
+        <di:waypoint x="1120" y="550"/>
+        <di:waypoint x="1120" y="457"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F12" bpmnElement="F12">
+        <di:waypoint x="1120" y="413"/>
+        <di:waypoint x="1120" y="337"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F13" bpmnElement="F13">
+        <di:waypoint x="1142" y="315"/>
+        <di:waypoint x="1165" y="315"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F14" bpmnElement="F14">
+        <di:waypoint x="1335" y="315"/>
+        <di:waypoint x="1363" y="315"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F15" bpmnElement="F15">
+        <di:waypoint x="1407" y="315"/>
+        <di:waypoint x="1468" y="315"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F16" bpmnElement="F16">
+        <di:waypoint x="1512" y="315"/>
+        <di:waypoint x="1555" y="315"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1515" y="290" width="35" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F17" bpmnElement="F17">
+        <di:waypoint x="1490" y="337"/>
+        <di:waypoint x="1490" y="550"/>
+        <di:waypoint x="1545" y="550"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1499" y="415" width="35" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F18" bpmnElement="F18">
+        <di:waypoint x="1715" y="315"/>
+        <di:waypoint x="1815" y="315"/>
+        <di:waypoint x="1815" y="190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F19" bpmnElement="F19">
+        <di:waypoint x="1902" y="155"/>
+        <di:waypoint x="1962" y="155"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F20" bpmnElement="F20">
+        <di:waypoint x="1725" y="550"/>
+        <di:waypoint x="1797" y="550"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_M1" bpmnElement="M1">
+        <di:waypoint x="655" y="470"/>
+        <di:waypoint x="655" y="660"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="545" y="598" width="105" height="22"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_M2" bpmnElement="M2">
+        <di:waypoint x="785" y="660"/>
+        <di:waypoint x="785" y="470"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="792" y="610" width="125" height="22"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
