@@ -1,7 +1,7 @@
 # Clinical EHR Training Portfolio
 **Leo Chow Bello, BScN, RN | Health Informatics**
 
-Independent instructional design portfolio for acute-care clinical system adoption. This project demonstrates how I translate clinical workflows into practical learning experiences for nurses. It is a personal work sample, informed by publicly available Oracle Health Millennium references. It is not official Sunnybrook, Health PEI or Oracle training, and has not been validated against Sunnybrook's 2027 configuration. All scenarios and learner records are fictional.
+Independent instructional design portfolio for acute-care clinical system adoption. This project demonstrates how I translate clinical workflows into practical learning experiences for nurses. It is a personal work sample, informed by publicly available Oracle Health Millennium references. It is an independent educational portfolio; target-system configuration and local workflows require validation. All scenarios and learner records are fictional.
 
 ## Featured work sample
 - [Beginning a nursing shift: interactive module, instructor guide, quick reference and assessment](https://leochowbello.github.io/clinical-ehr-training-portfolio/modules/02-shift-start/)
