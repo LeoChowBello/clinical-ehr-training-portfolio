@@ -6,6 +6,9 @@ Independent instructional design portfolio for acute-care clinical system adopti
 ## Featured work sample
 - [Beginning a nursing shift: interactive module, instructor guide, quick reference and assessment](https://leochowbello.github.io/clinical-ehr-training-portfolio/modules/02-shift-start/)
 
+## Clinical workflow analysis
+- [PACU discharge and medication history verification: BPMN 2.0.2 model, validation evidence and proposed acceptance criteria](https://leochowbello.github.io/clinical-ehr-training-portfolio/work-samples/pacu-bpmn/)
+
 ## Optional foundational practice
 - [Digital Readiness Lab: 12 interactive stations for workstation, clinical application and AI interaction practice](https://leochowbello.github.io/clinical-ehr-training-portfolio/modules/00-digital-skills/)
 
